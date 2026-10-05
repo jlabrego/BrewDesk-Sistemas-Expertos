@@ -2,8 +2,7 @@ using DotNetEnv;
 var builder = WebApplication.CreateBuilder(args);
 // Cargar variables de entorno desde el archivo .env local
 Env.Load();
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -34,6 +33,18 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 })
 .WithName("GetWeatherForecast");
+
+var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__PostgresConnection") 
+                       ?? throw new InvalidOperationException("Falta la cadena de conexión.");
+
+// Llamamos al método que inyecta los repositorios y la base de datos
+builder.Services.AddInfrastructure(connectionString);
+
+builder.Services.AddControllers();
+
+var app = builder.Build();
+
+app.MapControllers();
 
 app.Run();
 
