@@ -1,6 +1,13 @@
-@BrewDesk.API_HostAddress = http://localhost:5287
-
-GET {{BrewDesk.API_HostAddress}}/weatherforecast/
+### 1. Obtener todos los clientes (GET)
+GET http://localhost:5287/api/clientes
 Accept: application/json
 
-###
+### 2. Crear un nuevo cliente (POST)
+POST http://localhost:5287/api/clientes
+Content-Type: application/json
+
+{
+  "nombre": "Cafetería El Roble",
+  "telefono": "9988-7766",
+  "direccion": "Tegucigalpa, Honduras"
+}

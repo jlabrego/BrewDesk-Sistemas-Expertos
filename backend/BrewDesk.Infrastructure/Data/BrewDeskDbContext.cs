@@ -3,10 +3,19 @@ using BrewDesk.Domain.Entities;
 
 namespace BrewDesk.Infrastructure.Data;
 
-public class BrewDeskDbContext : DbContext {
+public class BrewDeskDbContext : DbContext
+{
     public BrewDeskDbContext(DbContextOptions<BrewDeskDbContext> options) : base(options) { }
     
-    public DbSet<Cliente>  { get; set; }
-    public DbSet<Producto> Productos { get; set; }
-    public DbSet<Pedido> Pedidos { get; set; }
+    public DbSet<Cliente> Clientes { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Cliente>(entity =>
+        {
+            entity.HasKey(c => c.IdCliente);
+        });
+    }
 }

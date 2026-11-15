@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "/Z3W67QFFxw=",
+  "dgSpecHash": "0iAY60YCgjs=",
   "success": true,
   "projectFilePath": "C:\\Users\\Jessica Abrego\\Desktop\\III PAC 2026\\BrewDesk-Sistemas-Expertos\\backend\\BrewDesk.Application\\BrewDesk.Application.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\Jessica Abrego\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+    "C:\\Users\\Jessica Abrego\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
+    "C:\\Users\\Jessica Abrego\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\2.1.0\\microsoft.extensions.dependencyinjection.abstractions.2.1.0.nupkg.sha512"
+  ],
   "logs": []
 }

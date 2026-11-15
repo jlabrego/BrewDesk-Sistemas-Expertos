@@ -1,54 +1,35 @@
 using DotNetEnv;
+using BrewDesk.Infrastructure;
+using Scalar.AspNetCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
 // Cargar variables de entorno desde el archivo .env local
 Env.Load();
 
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
-
+// 1. Obtener la cadena de conexión desde las variables de entorno
 var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__PostgresConnection") 
                        ?? throw new InvalidOperationException("Falta la cadena de conexión.");
 
-// Llamamos al método que inyecta los repositorios y la base de datos
+// 2. Registrar servicios antes de builder.Build()
+builder.Services.AddControllers();
+builder.Services.AddOpenApi();
+builder.Services.AddApplication();
+
+// Inyección de infraestructura (Base de datos PostgreSQL y repositorios de BrewDesk)
 builder.Services.AddInfrastructure(connectionString);
 
-builder.Services.AddControllers();
-
+// 3. Construir la aplicación (una sola vez)
 var app = builder.Build();
 
+// 4. Configurar el pipeline HTTP y la documentación moderna con Scalar
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference();
+}
+
+app.UseHttpsRedirection();
 app.MapControllers();
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
