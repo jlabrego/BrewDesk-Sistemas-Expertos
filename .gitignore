@@ -1,1 +1,27 @@
 init.sql
+
+# Build results
+[Bb]in/
+[Oo]j/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Diagnostic files
+*.pidb
+*.upm
+*.log
+
+# Visual Studio Code cache & settings
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.config/
+
+.env
